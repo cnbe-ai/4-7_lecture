@@ -1,0 +1,55 @@
+나는 [영재교육원 교사]이며, 코딩 입문자 대상 4차시(4-7교시) 분량 수업에서 사용할 [나만의 교육-연구 아카이브 및 콘텐츠 아이디어 사이트]를 만들려고 합니다.
+입문자가 매 교시마다 눈에 보이는 결과물을 확인하며 흥미를 잃지 않도록, **Antigravity에 순서대로 복사해 붙여넣을 수 있는 3개의 단계별 프롬프트**를 작성해 주세요.
+
+[사이트 최종 목표 기능]
+- 내 교육-연구 자료(제목, 요약, 태그, 외부 파일/논문 링크)를 정리하고 열람하는 기능
+- 새로운 콘텐츠 초고와 아이디어를 작성·관리하고, 3단계에서는 Gemini API로 AI 초고/아이디어를 생성하는 기능
+- 방문자는 공개된 자료를 볼 수 있고, 글 작성·수정·삭제 및 AI 기능은 지정된 관리자 구글 계정만 사용할 수 있도록 권한 분리
+
+[필수 기술 및 실패 방지 규칙]
+1. 대상: Git, Node.js, GitHub CLI가 전혀 설치되어 있지 않은 코딩 완전 입문자
+2. Vercel 배포 실패 방지 규칙 (매우 중요):
+   - 기술 스택은 반드시 **Vite + React (JavaScript, TypeScript 사용 금지) + Tailwind CSS**로 고정 (빌드 에러 최소화)
+   - 프로젝트 폴더를 이중으로 만들지 말고, 현재 작업 폴더 최상단(루트)에 바로 `package.json`이 위치하게 구성
+   - 새로고침 404 방지를 위한 `vercel.json` 파일 자동 생성
+   - GitHub에 푸시하기 전에는 반드시 `npm run build`를 실행하여 빌드 에러가 0건인지 확인한 뒤 푸시
+3. Firebase 무료(Spark) 요금제 및 초보자 간편 연동 규칙:
+   - 사용 가능: Firestore, Firebase Auth(Google 로그인)
+   - 절대 사용 금지: Cloud Functions, Firebase Storage 등 결제 카드(Blaze 요금제)가 필요한 기능
+   - 자료 업로드는 파일 직접 업로드 대신 Firestore 텍스트/마크다운 + 외부 URL(Google Drive 등) 링크 저장 방식 사용
+   - 초보자가 어려워하는 `.env` 파일이나 Vercel 환경변수 설정은 절대 사용하지 말 것. 사용자가 Firebase 콘솔에서 복사해 붙여넣은 `firebaseConfig` 값을 `src/firebase.js` 파일에 직접 입력하여, 별도의 Vercel 설정 없이 GitHub 푸시만으로 바로 작동하게 구성
+4. Gemini API 연동 규칙 (3단계 전용):
+   - 사용 모델: `gemini-3.5-flash-lite`
+   - 사용자가 화면의 설정 창에 본인의 Gemini API 키를 직접 입력하면, 프론트엔드에서 바로 Gemini API를 호출하는 방식 (백엔드 불필요)
+   - 보안: Gemini API 키는 절대 코드나 GitHub에 저장하지 말고 브라우저 `localStorage`에만 저장하며, 호출 오류 시 원인을 쉬운 한국어로 안내
+
+[출력 형식: 4차시 분량 수업에 맞춘 3개의 Antigravity용 프롬프트]
+반드시 아래 3개 파트로 명확히 나누어, 각 파트마다 Antigravity에 바로 복사해 붙여넣을 수 있는 완성된 프롬프트 형태로 출력해 주세요.
+
+---
+### 프롬프트 1 (4~5교시용: 환경 세팅 + 사이트 제작 + GitHub 업로드 + Vercel 배포)
+- 포함 내용:
+  1) Antigravity가 사용자 OS(Windows/macOS)를 확인하고 `Node.js`, `Git`, `GitHub CLI(gh)` 설치 여부를 점검한 뒤, 없는 프로그램은 자동 설치
+  2) `git config`(이름/이메일) 확인 및 `gh auth login` 실행 전, 터미널에 뜰 선택지와 브라우저 8자리 일회용 코드 입력 방법을 입문자 눈높이로 번호를 매겨 친절히 설명하고 로그인 완료를 기다리기
+  3) Firebase나 Gemini API 없이, 샘플 데이터만으로 예쁘고 완전히 동작하는 사이트 UI(연구 자료 목록 + 아이디어/초고 작성 화면) 먼저 제작 및 로컬 확인
+  4) `npm run build` 검증 후 GitHub에 공개(Public) 새 저장소 자동 생성 및 푸시
+  5) 사용자가 Vercel 웹사이트에서 GitHub 계정으로 로그인해 방금 올린 저장소를 연결·배포하는 클릭 순서를 쉬운 말로 단계별 안내
+
+### 프롬프트 2 (6교시용: 기존 사이트에 Firebase 연동 및 자동 재배포)
+- 포함 내용:
+  1) 1단계에서 만든 사이트에 Firebase 연동 (Google 로그인 + Firestore 저장/불러오기 + 관리자 이메일 전용 쓰기 보안 규칙)
+  2) **Firebase 콘솔(웹사이트)에서 강사와 수강생이 직접 설정해야 할 항목**(프로젝트 생성, Google 로그인 활성화, Firestore 생성, 웹 앱 등록 후 `firebaseConfig` 복사, 그리고 배포된 Vercel 주소를 Authentication의 '승인된 도메인(Authorized domains)'에 추가하는 방법)을 Antigravity가 체크리스트로 알기 쉽게 정리해서 안내
+  3) `.env` 파일이나 Vercel 환경변수 설정 없이, 사용자가 붙여넣은 `firebaseConfig` 값을 `src/firebase.js`에 직접 적용
+  4) `npm run build` 검증 후 GitHub에 푸시하여 Vercel 자동 재배포 완료 확인
+
+### 프롬프트 3 (7교시용: Gemini 3.5 Flash Lite API 추가 및 최종 배포)
+- 포함 내용:
+  1) 2단계까지 완성된 사이트의 '콘텐츠 초고 및 아이디어' 영역에 `gemini-3.5-flash-lite` 기반 AI 생성 기능 추가
+  2) 관리자 로그인 시에만 보이는 'Gemini API 키 설정' UI 구현 (`localStorage`에만 저장, 소스코드·GitHub 저장 절대 금지)
+  3) 연구 주제나 기존 자료를 바탕으로 AI가 아이디어·초고를 생성해 주고, 버튼 한 번으로 Firestore에 저장하는 기능 구현
+  4) `npm run build` 검증 후 GitHub 푸시 및 Vercel 자동 재배포 최종 확인
+---
+
+각 프롬프트의 마지막에는 반드시 아래 두 문장을 포함해 주세요.
+- "작업 중 내가 직접 클릭하거나 입력해야 할 단계가 나오면 어려운 개발 용어 대신 쉬운 말로 안내하고, 내가 완료했다고 답할 때까지 기다려 줘."
+- "이 단계가 끝나면 내가 눈으로 확인할 체크리스트 3가지를 알려줘."
